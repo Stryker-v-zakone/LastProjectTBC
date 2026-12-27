@@ -1,0 +1,196 @@
+{
+  "info": {
+    "name": "VitaFlow Healthy Lifestyle API",
+    "description": "Postman / Thunder Client collection for VitaFlow Full-Stack Final Project (Auth, Profile, Wellness Entries CRUD, Gemini AI Coach).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "entryId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ნინო\",\n  \"email\": \"nino@example.com\",\n  \"password\": \"StrongPass123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nino@example.com\",\n  \"password\": \"StrongPass123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (Me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Profile",
+      "item": [
+        {
+          "name": "Update Profile & Goals",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ნინო\",\n  \"profile\": {\n    \"age\": 24,\n    \"heightCm\": 168,\n    \"weightKg\": 60,\n    \"activityLevel\": \"moderate\",\n    \"primaryGoal\": \"improve_energy\"\n  },\n  \"goals\": {\n    \"calories\": 1950,\n    \"waterMl\": 2400,\n    \"workoutMinutes\": 45,\n    \"sleepHours\": 8\n  }\n}"
+            },
+            "url": "{{baseUrl}}/users/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wellness Entries (CRUD)",
+      "item": [
+        {
+          "name": "Get Stats (Dashboard)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/entries/stats"
+          }
+        },
+        {
+          "name": "List Entries",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/entries?category=all&sort=-date"
+          }
+        },
+        {
+          "name": "Create Entry",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"დილის სირბილი პარკში\",\n  \"category\": \"workout\",\n  \"durationMinutes\": 35,\n  \"calories\": 290,\n  \"intensity\": \"medium\",\n  \"mood\": \"energized\",\n  \"completed\": true,\n  \"notes\": \"შესანიშნავი ამინდი იყო\"\n}"
+            },
+            "url": "{{baseUrl}}/entries"
+          }
+        },
+        {
+          "name": "Get Entry By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/entries/{{entryId}}"
+          }
+        },
+        {
+          "name": "Update Entry",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"durationMinutes\": 45,\n  \"calories\": 360,\n  \"notes\": \"დავამატე 10 წუთი გაწელვა\"\n}"
+            },
+            "url": "{{baseUrl}}/entries/{{entryId}}"
+          }
+        },
+        {
+          "name": "Delete Entry",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/entries/{{entryId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gemini AI Coach",
+      "item": [
+        {
+          "name": "Get AI History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/ai/history"
+          }
+        },
+        {
+          "name": "Chat with AI Coach",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"მირჩიე მარტივი და ჯანსაღი საუზმე ვარჯიშამდე\"\n}"
+            },
+            "url": "{{baseUrl}}/ai/chat"
+          }
+        },
+        {
+          "name": "Generate Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"meal-plan\",\n  \"preferences\": \"მარტივი ინგრედიენტებით\"\n}"
+            },
+            "url": "{{baseUrl}}/ai/generate"
+          }
+        },
+        {
+          "name": "Clear AI History",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/ai/history"
+          }
+        }
+      ]
+    }
+  ]
+}
